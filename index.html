@@ -263,4 +263,29 @@ function loadRoostarasData() {
 
 loadRoostarasData();
 
+<div id="admin-login" style="padding:20px;text-align:center;direction:rtl">
+  <h2>ورود مدیر روستارس</h2>
+  <input id="admin-password" type="password"
+  placeholder="رمز عبور مدیر">
+  <button onclick="adminLogin()">ورود</button>
+  <p id="login-message"></p>
+</div>
+
+<script>
+function adminLogin() {
+  const password = document.getElementById("admin-password").value;
+
+  if (password === "Roostaras1405") {
+    document.getElementById("admin-login").style.display = "none";
+    document.getElementById("admin-panel").style.display = "block";
+  } else {
+    document.getElementById("login-message").innerText =
+      "رمز عبور اشتباه است";
+  }
+}
+
+document.getElementById("admin-panel").style.display = "none";
+</script>
+
+
 
