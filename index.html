@@ -287,5 +287,40 @@ function adminLogin() {
 document.getElementById("admin-panel").style.display = "none";
 </script>
 
+<section id="admin-dashboard" dir="rtl" style="padding:20px">
+  <h2>داشبورد مدیریتی روستارس</h2>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="stat-box">رانندگان<br><b id="total-drivers">0</b></div>
+    <div class="stat-box">درخواست‌ها<br><b id="total-requests">0</b></div>
+    <div class="stat-box">در انتظار<br><b id="pending-requests">0</b></div>
+    <div class="stat-box">سفرهای تکمیل‌شده<br><b id="completed-trips">0</b></div>
+  </div>
+</section>
+
+<style>
+.stat-box {
+  background:#146b45;
+  color:white;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+}
+.stat-box b {
+  font-size:25px;
+}
+</style>
+
+<script>
+function updateDashboard() {
+  document.getElementById("total-drivers").innerText = drivers.length;
+  document.getElementById("total-requests").innerText = requests.length;
+  document.getElementById("pending-requests").innerText =
+    requests.filter(r => r.status === "در انتظار").length;
+  document.getElementById("completed-trips").innerText =
+    requests.filter(r => r.status === "تکمیل شد").length;
+}
+</script>
+
 
 
