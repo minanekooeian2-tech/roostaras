@@ -4,40 +4,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#146b45">
-<title>روستارَس | تاکسی روستایی</title>
+<title>روستارس | تاکسی روستایی و شهری</title>
 <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
 <header>
 <h1>🚕 روستارَس</h1>
-<p>سامانه درخواست تاکسی روستایی</p>
+<p>همراه مطمئن سفرهای روستایی و شهری</p>
 </header>
+
 <main>
-<h2>درخواست خودرو</h2>
+
+<h2>درخواست تاکسی</h2>
+
 <form id="taxiForm">
+
 <label for="name">نام و نام خانوادگی</label>
 <input id="name" type="text" required placeholder="نام شما">
+
 <label for="phone">شماره تماس</label>
 <input id="phone" type="tel" required placeholder="09xxxxxxxxx">
-<label for="origin">مبدأ</label>
+
+<label for="origin">مبدأ سفر</label>
 <select id="origin" required>
-<option value="">انتخاب روستا</option>
-<option value="چاهدولت">چاهدولت</option>
+<option value="">انتخاب مبدأ</option>
+<option>بیشه زرد</option>
+<option>چاه دولت</option>
+<option>رحیم آباد</option>
+<option>نصیرآباد</option>
+<option>میانشهر</option>
 </select>
-<label for="destination">مقصد</label>
+
+<label for="destination">مقصد سفر</label>
 <input id="destination" type="text" required placeholder="شهر یا روستای مقصد">
+
 <label for="time">ساعت حرکت</label>
 <input id="time" type="time" min="06:00" max="23:59" required>
+
 <label for="payment">روش پرداخت</label>
 <select id="payment" required>
+<option value="">انتخاب روش پرداخت</option>
 <option value="نقدی">نقدی</option>
 <option value="آنلاین">آنلاین</option>
 </select>
-<button type="submit">ثبت درخواست خودرو</button>
+
+<button type="submit">درخواست خودرو</button>
+
 </form>
+
 <p id="message"></p>
+
+<section>
+<h2>محدوده خدمات روستارس</h2>
+<p>بیشه زرد، چاه دولت، رحیم آباد، نصیرآباد و میانشهر</p>
+<p>شهرهای اطراف و مسیرهای بین‌شهری</p>
+</section>
+
+<section>
+<h2>ساعات فعالیت</h2>
+<p>هر روز از ساعت ۶ صبح تا ۱۲ شب</p>
+</section>
+
 </main>
-<footer>روستارَس؛ همراه روستاها</footer>
+
+<footer>
+روستارس | سفر آسان و مطمئن
+</footer>
+
 <script src="app.js"></script>
+
 </body>
 </html>
