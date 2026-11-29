@@ -138,3 +138,116 @@ function showAdmin(section) {
   content.innerHTML = pages[section];
 }
 </script>
+
+<script>
+let requests = [];
+let drivers = [];
+
+function showAdmin(section) {
+  const content = document.getElementById("admin-content");
+
+  if (section === "requests") {
+    content.innerHTML = `
+      <h3>مدیریت درخواست‌های سفر</h3>
+      <input id="request-name" placeholder="نام مسافر">
+      <input id="request-route" placeholder="مبدأ به مقصد">
+      <button onclick="addRequest()">ثبت درخواست</button>
+      <div id="request-list"></div>
+    `;
+    renderRequests();
+  }
+
+  if (section === "drivers") {
+    content.innerHTML = `
+      <h3>مدیریت رانندگان</h3>
+      <input id="driver-name" placeholder="نام راننده">
+      <input id="driver-phone" placeholder="شماره تماس">
+      <button onclick="addDriver()">ثبت راننده</button>
+      <div id="driver-list"></div>
+    `;
+    renderDrivers();
+  }
+
+  if (section === "trips") {
+    content.innerHTML = `
+      <h3>سفرهای انجام‌شده</h3>
+      <p>تعداد سفرهای تکمیل‌شده:
+      ${requests.filter(r => r.status === "تکمیل شد").length}</p>
+    `;
+  }
+
+  if (section === "settings") {
+    content.innerHTML = `
+      <h3>تنظیمات کرایه</h3>
+      <input type="number" id="fare" placeholder="کرایه پایه (تومان)">
+      <button onclick="saveFare()">ذخیره کرایه</button>
+      <p id="fare-result"></p>
+    `;
+  }
+}
+
+function addRequest() {
+  const name = document.getElementById("request-name").value.trim();
+  const route = document.getElementById("request-route").value.trim();
+
+  if (!name || !route) return alert("اطلاعات را کامل کن");
+
+  requests.push({name, route, status:"در انتظار"});
+  renderRequests();
+}
+
+function renderRequests() {
+  const list = document.getElementById("request-list");
+  if (!list) return;
+
+  list.innerHTML = requests.map((r, i) => `
+    <div style="padding:10px;border-bottom:1px solid #ddd">
+      <b>${r.name}</b><br>
+      ${r.route}<br>
+      وضعیت: ${r.status}<br>
+      <button onclick="changeRequest(${i},'تأیید شد')">تأیید</button>
+      <button onclick="changeRequest(${i},'رد شد')">رد</button>
+      <button onclick="changeRequest(${i},'تکمیل شد')">تکمیل سفر</button>
+    </div>
+  `).join("");
+}
+
+function changeRequest(i, status) {
+  requests[i].status = status;
+  renderRequests();
+}
+
+function addDriver() {
+  const name = document.getElementById("driver-name").value.trim();
+  const phone = document.getElementById("driver-phone").value.trim();
+
+  if (!name || !phone) return alert("اطلاعات راننده را کامل کن");
+
+  drivers.push({name, phone, active:true});
+  renderDrivers();
+}
+
+function renderDrivers() {
+  const list = document.getElementById("driver-list");
+  if (!list) return;
+
+  list.innerHTML = drivers.map((d, i) => `
+    <div style="padding:10px;border-bottom:1px solid #ddd">
+      <b>${d.name}</b><br>
+      ${d.phone}<br>
+      وضعیت: ${d.active ? "فعال" : "مسدود"}<br>
+      <button onclick="drivers[${i}].active=!drivers[${i}].active;renderDrivers()">
+        تغییر وضعیت
+      </button>
+    </div>
+  `).join("");
+}
+
+function saveFare() {
+  const fare = document.getElementById("fare").value;
+  if (!fare || Number(fare) <= 0) return alert("کرایه معتبر وارد کن");
+  document.getElementById("fare-result").innerText =
+    "کرایه پایه: " + Number(fare).toLocaleString("fa-IR") + " تومان";
+}
+</script>
+
