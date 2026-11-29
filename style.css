@@ -1,49 +1,113 @@
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: Tahoma, sans-serif;
-  direction: rtl;
-  background: #f4f7f5;
-  color: #24352c;
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f2f7f3;
+    color: #26352d;
+    line-height: 1.8;
 }
 
 header {
-  background: #176b45;
-  color: white;
-  padding: 25px;
-  text-align: center;
-  border-radius: 0 0 25px 25px;
+    background: linear-gradient(135deg, #146b45, #239765);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 0 0 25px 25px;
 }
 
 header h1 {
-  font-size: 28px;
-  margin-bottom: 10px;
+    font-size: 30px;
+    margin: 0;
 }
 
-.container {
-  padding: 20px;
-  max-width: 500px;
-  margin: auto;
+header p {
+    margin: 8px 0 0;
+    font-size: 14px;
 }
 
-.card {
-  background: white;
-  padding: 20px;
-  margin-bottom: 15px;
-  border-radius: 16px;
-  box-shadow: 0 3px 12px #00000010;
+main {
+    max-width: 500px;
+    margin: 22px auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #146b45;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+form, section {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5e2d9;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #fbfdfb;
+    font-family: inherit;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #239765;
 }
 
 button {
-  width: 100%;
-  padding: 15px;
-  background: #176b45;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  font-size: 16px;
+    width: 100%;
+    padding: 15px;
+    margin-top: 22px;
+    background: #146b45;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:active {
+    background: #0d5033;
+}
+
+section p {
+    font-size: 14px;
+}
+
+#message {
+    text-align: center;
+    font-weight: bold;
+    color: #146b45;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #146b45;
+    color: white;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 14px;
+    }
 }
