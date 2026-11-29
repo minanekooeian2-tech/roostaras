@@ -375,3 +375,574 @@ refreshRoostaras();
 updateDashboard();
 
 
+
+<section id="booking-panel" dir="rtl" style="padding:20px;margin:20px;background:#f4f7f5;border-radius:12px">
+  <h2>درخواست خودرو</h2>
+
+  <input id="booking-phone" placeholder="شماره موبایل مسافر">
+  <input id="booking-from" placeholder="مبدأ سفر">
+  <input id="booking-to" placeholder="مقصد سفر">
+
+  <select id="booking-type">
+    <option value="سواری">سواری</option>
+    <option value="تاکسی دربست">تاکسی دربست</option>
+  </select>
+
+  <button onclick="createBooking()">ثبت درخواست سفر</button>
+  <p id="booking-message"></p>
+</section>
+
+<script>
+function createBooking() {
+  const phone = document.getElementById("booking-phone").value.trim();
+  const from = document.getElementById("booking-from").value.trim();
+  const to = document.getElementById("booking-to").value.trim();
+  const type = document.getElementById("booking-type").value;
+
+  if (!/^09\d{9}$/.test(phone) || !from || !to) {
+    alert("شماره موبایل، مبدأ و مقصد را کامل وارد کن");
+    return;
+  }
+
+  let bookings = JSON.parse(
+    localStorage.getItem("roostaras_bookings") || "[]"
+  );
+
+  bookings.push({
+    id: Date.now(),
+    phone,
+    from,
+    to,
+    type,
+    status: "در انتظار",
+    date: new Date().toLocaleString("fa-IR")
+  });
+
+  localStorage.setItem("roostaras_bookings", JSON.stringify(bookings));
+
+  document.getElementById("booking-message").innerText =
+    "درخواست سفر ثبت شد؛ منتظر تأیید راننده باشید.";
+
+  document.getElementById("booking-phone").value = "";
+  document.getElementById("booking-from").value = "";
+  document.getElementById("booking-to").value = "";
+}
+</script>
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#146b45">
+<title>روستارس | تاکسی روستایی و شهری</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:#f2f5f3;
+  color:#222;
+}
+header{
+  background:#146b45;
+  color:white;
+  padding:25px 15px;
+  text-align:center;
+}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0}
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  padding:12px;
+  background:white;
+}
+button{
+  border:0;
+  padding:12px 16px;
+  border-radius:8px;
+  background:#146b45;
+  color:white;
+  cursor:pointer;
+  font-size:14px;
+}
+button.danger{background:#b83232}
+button.gray{background:#555}
+main{
+  max-width:750px;
+  margin:auto;
+  padding:15px;
+}
+.panel{
+  background:white;
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:0 2px 8px #00000010;
+}
+h2{color:#146b45;margin-top:0}
+input,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  margin:7px 0 13px;
+  font-size:15px;
+  background:white;
+}
+.stat-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.stat{
+  background:#146b45;
+  color:white;
+  padding:18px;
+  text-align:center;
+  border-radius:10px;
+}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+.item{
+  padding:12px;
+  border-bottom:1px solid #eee;
+  line-height:2;
+}
+.hidden{display:none!important}
+footer{
+  background:#146b45;
+  color:white;
+  text-align:center;
+  padding:18px;
+}
+.small{font-size:12px;color:#777}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚕 روستارَس</h1>
+<p>سامانه درخواست تاکسی روستایی و شهری</p>
+<p>سرویس روزانه: ۰۶:۰۰ تا ۲۴:۰۰</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">خانه</button>
+<button onclick="showPage('register')">ثبت‌نام مسافر</button>
+<button onclick="showPage('booking')">درخواست خودرو</button>
+<button onclick="showPage('admin-login')">مدیریت</button>
+</nav>
+
+<main>
+
+<section id="home" class="panel">
+<h2>به روستارس خوش آمدید</h2>
+<p>با روستارس، سفرهای روستایی و شهری را آسان‌تر تجربه کنید.</p>
+<button onclick="showPage('booking')">درخواست تاکسی</button>
+<button onclick="showPage('register')">ثبت‌نام مسافر</button>
+</section>
+
+<section id="register" class="panel hidden">
+<h2>ثبت‌نام مسافر</h2>
+<input id="passenger-name" placeholder="نام و نام خانوادگی">
+<input id="passenger-phone" type="tel" placeholder="شماره موبایل">
+<button onclick="registerPassenger()">ثبت‌نام</button>
+<p id="register-message"></p>
+</section>
+
+<section id="booking" class="panel hidden">
+<h2>درخواست خودرو</h2>
+
+<input id="booking-name" placeholder="نام مسافر">
+<input id="booking-phone" type="tel" placeholder="شماره موبایل">
+
+<label>مبدأ</label>
+<select id="booking-from"></select>
+
+<label>مقصد</label>
+<select id="booking-to"></select>
+
+<label>نوع سرویس</label>
+<select id="booking-type">
+<option value="روستایی">تاکسی روستایی</option>
+<option value="شهری">تاکسی شهری</option>
+</select>
+
+<button onclick="createBooking()">ثبت درخواست سفر</button>
+<p id="booking-message"></p>
+</section>
+
+<section id="admin-login" class="panel hidden">
+<h2>ورود مدیر</h2>
+<input id="admin-password" type="password" placeholder="رمز عبور">
+<button onclick="adminLogin()">ورود به پنل</button>
+<p id="login-message"></p>
+</section>
+
+<section id="admin-panel" class="hidden">
+
+<div class="panel">
+<h2>داشبورد مدیریت روستارس</h2>
+<div class="stat-grid">
+<div class="stat">رانندگان<strong id="total-drivers">0</strong></div>
+<div class="stat">درخواست‌ها<strong id="total-requests">0</strong></div>
+<div class="stat">در انتظار<strong id="pending-requests">0</strong></div>
+<div class="stat">سفر تکمیل‌شده<strong id="completed-trips">0</strong></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>مدیریت درخواست‌ها</h2>
+<div id="request-list"></div>
+</div>
+
+<div class="panel">
+<h2>مدیریت رانندگان</h2>
+<input id="driver-name" placeholder="نام راننده">
+<input id="driver-phone" placeholder="شماره تماس راننده">
+<button onclick="addDriver()">ثبت راننده</button>
+<div id="driver-list"></div>
+</div>
+
+<div class="panel">
+<h2>مدیریت مسیرها</h2>
+<p>مسیرهای ثبت‌شده در سامانه</p>
+<div id="route-list"></div>
+</div>
+
+<div class="panel">
+<h2>تنظیمات کرایه</h2>
+<input id="fare" type="number" placeholder="کرایه پایه به تومان">
+<button onclick="saveFare()">ذخیره کرایه</button>
+<p id="fare-result"></p>
+</div>
+
+<div class="panel">
+<h2>مدیریت سیستم</h2>
+<button class="gray" onclick="exportData()">دریافت نسخه پشتیبان</button>
+<button class="danger" onclick="adminLogout()">خروج مدیر</button>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+روستارس | سامانه حمل‌ونقل روستایی و شهری
+</footer>
+
+<script>
+
+// اطلاعات اولیه مسیرها
+const initialRoutes = [
+["فدشکویه","سنان","روستایی"],
+["سنان","فدشکویه","روستایی"],
+["میانده","نصیرآباد","روستایی"],
+["نصیرآباد","میانده","روستایی"],
+["میانده","سده","روستایی"],
+["سده","میانده","روستایی"],
+["رحیم‌آباد","بیدزرد","روستایی"],
+["بیدزرد","رحیم‌آباد","روستایی"],
+["میانده","گهراب","روستایی"],
+["گهراب","میانده","روستایی"],
+["میانده","ابوذرآباد","روستایی"],
+["ابوذرآباد","میانده","روستایی"],
+["رحیم‌آباد","بیشه‌زرد","روستایی"],
+["بیشه‌زرد","رحیم‌آباد","روستایی"],
+["میانده","احمدآباد","روستایی"],
+["احمدآباد","میانده","روستایی"],
+["میانده","امامزاده محمد","روستایی"],
+["امامزاده محمد","میانده","روستایی"],
+["سده","کنکان","روستایی"],
+["کنکان","سده","روستایی"],
+["میانده","فسا","روستایی"],
+["فسا","میانده","روستایی"],
+["سده","فسا","روستایی"],
+["فسا","سده","روستایی"],
+["فدشکویه","فسا","روستایی"],
+["فسا","فدشکویه","روستایی"],
+["سنان","فسا","روستایی"],
+["فسا","سنان","روستایی"]
+];
+
+// ذخیره و بازیابی اطلاعات
+function getData(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  } catch(e) {
+    return [];
+  }
+}
+
+let routes = getData("rt_routes");
+let passengers = getData("rt_passengers");
+let requests = getData("rt_requests");
+let drivers = getData("rt_drivers");
+
+if(routes.length === 0) routes = initialRoutes;
+
+function saveAll() {
+  localStorage.setItem("rt_routes",JSON.stringify(routes));
+  localStorage.setItem("rt_passengers",JSON.stringify(passengers));
+  localStorage.setItem("rt_requests",JSON.stringify(requests));
+  localStorage.setItem("rt_drivers",JSON.stringify(drivers));
+}
+
+// تغییر صفحه
+function showPage(id) {
+  document.querySelectorAll("main section").forEach(s=>{
+    s.classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
+
+  if(id === "booking") fillRoutes();
+  if(id === "admin-panel") refreshAdmin();
+}
+
+// ثبت نام مسافر
+function registerPassenger() {
+  const name = document.getElementById("passenger-name").value.trim();
+  const phone = document.getElementById("passenger-phone").value.trim();
+
+  if(!name || !/^09\d{9}$/.test(phone)){
+    alert("نام و شماره موبایل معتبر وارد کنید");
+    return;
+  }
+
+  if(passengers.some(p=>p.phone===phone)){
+    alert("این شماره قبلاً ثبت شده است");
+    return;
+  }
+
+  passengers.push({name,phone});
+  saveAll();
+
+  document.getElementById("register-message").innerText =
+  "ثبت‌نام با موفقیت انجام شد";
+
+  document.getElementById("passenger-name").value="";
+  document.getElementById("passenger-phone").value="";
+}
+
+// انتخاب مسیر
+function fillRoutes() {
+  const from = document.getElementById("booking-from");
+  const to = document.getElementById("booking-to");
+
+  const places = [...new Set(routes.flatMap(r=>[r[0],r[1]]))];
+
+  const oldFrom = from.value;
+  const oldTo = to.value;
+
+  from.innerHTML = '<option value="">انتخاب مبدأ</option>';
+  to.innerHTML = '<option value="">انتخاب مقصد</option>';
+
+  places.forEach(p=>{
+    from.add(new Option(p,p));
+    to.add(new Option(p,p));
+  });
+
+  if(places.includes(oldFrom)) from.value=oldFrom;
+  if(places.includes(oldTo)) to.value=oldTo;
+}
+
+// ثبت درخواست سفر
+function createBooking() {
+  const name = document.getElementById("booking-name").value.trim();
+  const phone = document.getElementById("booking-phone").value.trim();
+  const from = document.getElementById("booking-from").value;
+  const to = document.getElementById("booking-to").value;
+  const type = document.getElementById("booking-type").value;
+
+  if(!name || !/^09\d{9}$/.test(phone) || !from || !to){
+    alert("اطلاعات سفر را کامل وارد کنید");
+    return;
+  }
+
+  if(from===to){
+    alert("مبدأ و مقصد نمی‌توانند یکسان باشند");
+    return;
+  }
+
+  const booking = {
+    id:Date.now(),
+    name,phone,from,to,type,
+    status:"در انتظار",
+    date:new Date().toLocaleString("fa-IR")
+  };
+
+  requests.push(booking);
+  saveAll();
+
+  document.getElementById("booking-message").innerText =
+  "درخواست شما ثبت شد. کد پیگیری: "+booking.id;
+
+  refreshAdmin();
+}
+
+// ورود مدیر
+function adminLogin() {
+  const password = document.getElementById("admin-password").value;
+
+  if(password === "Roostaras1405"){
+    document.getElementById("admin-password").value="";
+    showPage("admin-panel");
+  } else {
+    document.getElementById("login-message").innerText =
+    "رمز عبور اشتباه است";
+  }
+}
+
+function adminLogout() {
+  showPage("home");
+}
+
+// مدیریت درخواست‌ها
+function renderRequests() {
+  const list = document.getElementById("request-list");
+
+  if(requests.length===0){
+    list.innerHTML="هنوز درخواستی ثبت نشده است";
+    return;
+  }
+
+  list.innerHTML = requests.map((r,i)=>`
+    <div class="item">
+      <b>${escapeHTML(r.name)}</b><br>
+      تلفن: ${escapeHTML(r.phone)}<br>
+      مسیر: ${escapeHTML(r.from)} ← ${escapeHTML(r.to)}<br>
+      نوع: ${escapeHTML(r.type)}<br>
+      تاریخ: ${escapeHTML(r.date)}<br>
+      وضعیت: <b>${escapeHTML(r.status)}</b><br>
+      <button onclick="changeStatus(${i},'تأیید شد')">تأیید</button>
+      <button class="gray" onclick="changeStatus(${i},'تکمیل شد')">تکمیل سفر</button>
+      <button class="danger" onclick="changeStatus(${i},'رد شد')">رد درخواست</button>
+    </div>
+  `).join("");
+}
+
+function changeStatus(i,status) {
+  requests[i].status=status;
+  saveAll();
+  refreshAdmin();
+}
+
+// رانندگان
+function addDriver() {
+  const name=document.getElementById("driver-name").value.trim();
+  const phone=document.getElementById("driver-phone").value.trim();
+
+  if(!name || !/^09\d{9}$/.test(phone)){
+    alert("نام و شماره معتبر وارد کنید");
+    return;
+  }
+
+  drivers.push({name,phone,active:true});
+  document.getElementById("driver-name").value="";
+  document.getElementById("driver-phone").value="";
+
+  saveAll();
+  refreshAdmin();
+}
+
+function renderDrivers() {
+  const list=document.getElementById("driver-list");
+
+  list.innerHTML=drivers.map((d,i)=>`
+    <div class="item">
+      <b>${escapeHTML(d.name)}</b><br>
+      ${escapeHTML(d.phone)}<br>
+      وضعیت: ${d.active?"فعال":"مسدود"}<br>
+      <button onclick="toggleDriver(${i})">
+        ${d.active?"مسدود کردن":"فعال کردن"}
+      </button>
+    </div>
+  `).join("") || "هنوز راننده‌ای ثبت نشده است";
+}
+
+function toggleDriver(i) {
+  drivers[i].active=!drivers[i].active;
+  saveAll();
+  refreshAdmin();
+}
+
+// مسیرها
+function renderRoutes() {
+  document.getElementById("route-list").innerHTML =
+  routes.map(r=>`
+    <div class="item">
+      ${escapeHTML(r[0])} ← ${escapeHTML(r[1])}
+      <span class="small">(${escapeHTML(r[2])})</span>
+    </div>
+  `).join("");
+}
+
+// کرایه
+function saveFare() {
+  const fare=Number(document.getElementById("fare").value);
+
+  if(!fare || fare<0){
+    alert("کرایه معتبر وارد کنید");
+    return;
+  }
+
+  localStorage.setItem("rt_fare",String(fare));
+  document.getElementById("fare-result").innerText =
+  "کرایه پایه ذخیره شد: "+fare.toLocaleString("fa-IR")+" تومان";
+}
+
+// داشبورد
+function refreshAdmin() {
+  document.getElementById("total-drivers").innerText=drivers.length;
+  document.getElementById("total-requests").innerText=requests.length;
+  document.getElementById("pending-requests").innerText=
+  requests.filter(r=>r.status==="در انتظار").length;
+  document.getElementById("completed-trips").innerText=
+  requests.filter(r=>r.status==="تکمیل شد").length;
+
+  renderRequests();
+  renderDrivers();
+  renderRoutes();
+}
+
+// جلوگیری از ورود کد HTML در اطلاعات کاربر
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+// نسخه پشتیبان
+function exportData() {
+  const data={
+    routes,passengers,requests,drivers,
+    fare:localStorage.getItem("rt_fare")
+  };
+
+  const blob=new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="roostaras-backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+refreshAdmin();
+fillRoutes();
+
+</script>
+</body>
+</html>
