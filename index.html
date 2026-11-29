@@ -77,3 +77,64 @@
 
 </body>
 </html>
+
+<section id="admin-panel" dir="rtl">
+  <h2>پنل مدیریت روستارس</h2>
+
+  <div class="admin-menu">
+    <button onclick="showAdmin('requests')">درخواست‌های سفر</button>
+    <button onclick="showAdmin('drivers')">رانندگان</button>
+    <button onclick="showAdmin('trips')">سفرها</button>
+    <button onclick="showAdmin('settings')">تنظیمات کرایه</button>
+  </div>
+
+  <div id="admin-content">
+    <h3>به پنل مدیریت خوش آمدید</h3>
+    <p>بخش موردنظر را انتخاب کنید.</p>
+  </div>
+</section>
+
+<style>
+#admin-panel {
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 600px;
+  background: #f4f7f5;
+  border-radius: 14px;
+  font-family: sans-serif;
+}
+.admin-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.admin-menu button {
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #146b45;
+  color: white;
+  font-size: 15px;
+}
+#admin-content {
+  margin-top: 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 10px;
+}
+</style>
+
+<script>
+function showAdmin(section) {
+  const content = document.getElementById("admin-content");
+
+  const pages = {
+    requests: "<h3>درخواست‌های سفر</h3><p>درخواست‌های مسافران در این بخش نمایش داده می‌شوند.</p>",
+    drivers: "<h3>مدیریت رانندگان</h3><p>مشاهده و بررسی رانندگان.</p>",
+    trips: "<h3>سفرهای انجام‌شده</h3><p>تاریخچه سفرها.</p>",
+    settings: "<h3>تنظیمات کرایه</h3><p>مدیریت هزینه سفرها و کمیسیون.</p>"
+  };
+
+  content.innerHTML = pages[section];
+}
+</script>
