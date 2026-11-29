@@ -1,0 +1,8 @@
+{
+  "appId": "ir.roostaras.app",
+  "appName": "روستارس",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https"
+  }
+}
