@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#146b45">
+<title>روستارس | تاکسی روستایی</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🚕 روستارَس</h1><p>سامانه درخواست تاکسی روستایی</p></header>
+<main><h2>درخواست خودرو</h2>
+<form id="taxiForm">
+<label>نام و نام خانوادگی</label><input id="name" type="text" required>
+<label>شماره تماس</label><input id="phone" type="tel" required>
+<label>مبدأ</label><select id="origin" required><option value="">انتخاب روستا</option><option>چاهدولت</option></select>
+<label>مقصد</label><input id="destination" type="text" required>
+<label>ساعت حرکت</label><input id="time" type="time" min="06:00" max="23:59" required>
+<label>روش پرداخت</label><select id="payment"><option>نقدی</option><option>آنلاین</option></select>
+<button type="submit">ثبت درخواست خودرو</button>
+</form><p id="message"></p></main>
+<footer>روستارس؛ همراه روستاها</footer>
+<script src="app.js"></script>
+</body></html>
