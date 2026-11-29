@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+۹<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -250,4 +250,17 @@ function saveFare() {
     "کرایه پایه: " + Number(fare).toLocaleString("fa-IR") + " تومان";
 }
 </script>
+
+function saveRoostarasData() {
+  localStorage.setItem("roostaras_requests", JSON.stringify(requests));
+  localStorage.setItem("roostaras_drivers", JSON.stringify(drivers));
+}
+
+function loadRoostarasData() {
+  requests = JSON.parse(localStorage.getItem("roostaras_requests") || "[]");
+  drivers = JSON.parse(localStorage.getItem("roostaras_drivers") || "[]");
+}
+
+loadRoostarasData();
+
 
