@@ -8,6 +8,50 @@
 <link rel="stylesheet" href="style.css">
 </head>
 
+<section id="passenger-panel" dir="rtl" style="padding:20px;background:#f3f7f4;border-radius:12px;margin:20px">
+  <h2>ثبت‌نام مسافر روستارس</h2>
+
+  <input id="passenger-name" placeholder="نام و نام خانوادگی" style="display:block;width:100%;padding:12px;margin:10px 0">
+  <input id="passenger-phone" type="tel" placeholder="شماره موبایل" style="display:block;width:100%;padding:12px;margin:10px 0">
+
+  <button onclick="registerPassenger()" style="background:#146b45;color:white;padding:12px;border:0;border-radius:8px">
+    ثبت‌نام
+  </button>
+
+  <p id="passenger-message"></p>
+</section>
+
+<script>
+function registerPassenger() {
+  const name = document.getElementById("passenger-name").value.trim();
+  const phone = document.getElementById("passenger-phone").value.trim();
+
+  if (!name || !/^09\d{9}$/.test(phone)) {
+    alert("نام و شماره موبایل معتبر وارد کن");
+    return;
+  }
+
+  let passengers = JSON.parse(
+    localStorage.getItem("roostaras_passengers") || "[]"
+  );
+
+  if (passengers.some(p => p.phone === phone)) {
+    alert("این شماره قبلاً ثبت شده است");
+    return;
+  }
+
+  passengers.push({name, phone});
+  localStorage.setItem("roostaras_passengers", JSON.stringify(passengers));
+
+  document.getElementById("passenger-message").innerText =
+    "ثبت‌نام با موفقیت انجام شد";
+
+  document.getElementById("passenger-name").value = "";
+  document.getElementById("passenger-phone").value = "";
+}
+</script>
+
+
 <body>
 
 <header>
