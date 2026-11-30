@@ -2,7 +2,7 @@
 {
   "name": "روستارَس | سفر آسان و مطمئن",
   "short_name": "روستارس",
-  "description": "سامانه درخواست تاکسی روستایی و شهری",
+  "description": "سامانه تاکسی روستایی و شهری",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./index.html",
@@ -13,14 +13,10 @@
   "theme_color": "#146b45",
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
